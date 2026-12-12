@@ -54,7 +54,7 @@ static class Node {
 HashMap<Integer, Node> splitLights(String input){
     HashMap<Integer, Node> nodeMap = new HashMap<>();
 
-    int[] distinctNumbers = Arrays.stream(input.split("[-,\\r\\n]")).flatMapToInt((s)-> IntStream.of(Integer.parseInt(s))).distinct().toArray();
+    int[] distinctNumbers = Arrays.stream(input.split("[-,\\r\\n]")).map(String::trim).filter(s -> !s.isEmpty()).mapToInt(Integer::parseInt).distinct().toArray();
     for (int i : distinctNumbers){
         nodeMap.putIfAbsent(i, new Node());
     }
